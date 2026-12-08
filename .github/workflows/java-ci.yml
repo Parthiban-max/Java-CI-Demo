@@ -1,0 +1,40 @@
+
+name: Java CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+
+  pull_request:
+    branches:
+      - main
+      - dev
+
+permissions:
+  contents: read
+
+jobs:
+  java-build:
+    name: Java Build and Compile
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v6
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Verify Java
+        run: javac -version
+
+      - name: Compile Java Code
+        run: javac Main.java
+
+      - name: Build Successful
+        run: echo "SUCCESS: Java compilation completed!"
