@@ -35,6 +35,6 @@ jobs:
 
       - name: Compile Java Code
         run: javac Main.java
-
+        
       - name: Build Successful
-        run: echo "SUCCESS: Java compilation completed!"
+        run: 'echo "SUCCESS: Java compilation completed!"'
