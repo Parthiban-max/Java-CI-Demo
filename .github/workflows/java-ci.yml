@@ -34,7 +34,7 @@ jobs:
         run: javac -version
 
       - name: Compile Java Code
-        run: javac main.java
+        run: javac PrimeCheck.java
         
       - name: Build Successful
         run: 'echo "SUCCESS: Java compilation completed!"'
