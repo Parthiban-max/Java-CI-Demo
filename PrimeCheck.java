@@ -5,7 +5,7 @@ public class PrimeCheck {
         Scanner scanner = new Scanner(System.in);
         System.out.print("Enter a number: ");
         int num = scanner.nextInt();
-        scanner.close();
+        scanner.close()
 
         if (isPrime(num)) {
             System.out.println(num + " is a prime number.");
