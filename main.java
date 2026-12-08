@@ -1,17 +1,32 @@
+import java.util.Scanner;
 
-public class Main {
-
+public class PrimeCheck {
     public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter a number: ");
+        int num = scanner.nextInt();
+        scanner.close();
 
-        int num1 = 10;
-        int num2 = 20;
+        if (isPrime(num)) {
+            System.out.println(num + " is a prime number.");
+        } else {
+            System.out.println(num + " is not a prime number.");
+        }
+    }
 
-        int total = num1 + num2;
+    public static boolean isPrime(int n) {
+        // Numbers less than or equal to 1 are not prime
+        if (n <= 1) {
+            return false;
+        }
 
-        System.out.println("First Number: " + num1);
-        System.out.println("Second Number: " + num2);
-        System.out.println("Total: " + total);
+        // Check for factors from 2 up to the square root of n
+        for (int i = 2; i <= Math.sqrt(n); i++) {
+            if (n % i == 0) {
+                return false; // Divisible by a number other than 1 and itself
+            }
+        }
+
+        return true;
     }
 }
-javac -version
-    
